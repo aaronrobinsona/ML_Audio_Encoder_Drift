@@ -1,66 +1,78 @@
-import ast
+import sys
 import numpy as np
 import pandas as pd
+from metadata import loadTracks, parseGenreSets, matchGenres
 
-SEED = 581
-CAP = 5
-N_MAX = 300
-GLOBAL_EXCLUDE = {27}
-
-CLASSES = {
-    "house": ({182}, {400}),
-    "hiphop_beats": ({811}, set()),
-    "hiphop_other": ({21}, {811}),
-    "downtempo": ({495}, {286}),
-    "rock": ({12}, set()),
+probeClasses = {
+  "house": ({182}, {400}),
+  "hiphop_beats": ({811}, set()),
+  "hiphop_other": ({21}, {811}),
+  "downtempo": ({495}, {286}),
+  "rock": ({12}, set()),
 }
-REFERENCE = {"lofi_house": ({27, 182}, set())}
+referenceClasses = {"lofi_house": ({27, 182}, set())}
 
-tracks = pd.read_csv("data/fma_metadata/tracks.csv", index_col=0, header=[0, 1])
-g = tracks[("track", "genres_all")].map(lambda s: set(ast.literal_eval(s)))
-artist = tracks[("artist", "id")]
-clean = ~g.map(lambda s: bool(GLOBAL_EXCLUDE & s))
+def zipPath(trackId):
+  paddedId = f"{trackId:06d}"
+  return f"fma_large/{paddedId[:3]}/{paddedId}.mp3"
 
-def match(inc, exc):
-    return g.map(lambda s: inc <= s and not (exc & s))
+class ManifestBuilder:
+  def __init__(self, probeClasses, referenceClasses, randomState=581, artistCap=5, maxPerClass=300, globalExclude=frozenset({27}), trainCutoff=0.8, valCutoff=0.9):
+    self.probeClasses = probeClasses
+    self.referenceClasses = referenceClasses
+    self.randomState = randomState
+    self.artistCap = artistCap
+    self.maxPerClass = maxPerClass
+    self.globalExclude = globalExclude
+    self.trainCutoff = trainCutoff
+    self.valCutoff = valCutoff
 
-masks = {c: match(i, e) & clean for c, (i, e) in CLASSES.items()}
-hits = pd.DataFrame(masks).sum(axis=1)
+  def selectProbeTracks(self, tracks, genreSets):
+    artistIds = tracks[("artist", "id")]
+    clean = ~genreSets.map(lambda genres: bool(self.globalExclude & genres))
+    masks = {label: matchGenres(genreSets, includeIds, excludeIds) & clean for label, (includeIds, excludeIds) in self.probeClasses.items()}
+    hits = pd.DataFrame(masks).sum(axis=1)
+    capped = {}
+    for label, mask in masks.items():
+      trackIds = tracks.index[mask & (hits == 1)]
+      candidates = pd.DataFrame({"track_id": trackIds, "artist_id": artistIds[trackIds].values})
+      capped[label] = candidates.sample(frac=1, random_state=self.randomState).groupby("artist_id").head(self.artistCap)
+    self.classSize = min(self.maxPerClass, min(len(candidates) for candidates in capped.values()))
+    return [candidates.head(self.classSize).assign(label=label) for label, candidates in capped.items()]
 
-capped = {}
-for c, m in masks.items():
-    ids = tracks.index[m & (hits == 1)]
-    df = pd.DataFrame({"track_id": ids, "artist_id": artist[ids].values})
-    df = df.sample(frac=1, random_state=SEED).groupby("artist_id").head(CAP)
-    capped[c] = df
+  def selectReferenceTracks(self, tracks, genreSets):
+    artistIds = tracks[("artist", "id")]
+    selections = []
+    for label, (includeIds, excludeIds) in self.referenceClasses.items():
+      trackIds = tracks.index[matchGenres(genreSets, includeIds, excludeIds)]
+      selections.append(pd.DataFrame({"track_id": trackIds, "artist_id": artistIds[trackIds].values, "label": label}))
+    return selections
 
-N = min(N_MAX, min(len(df) for df in capped.values()))
-rows = []
-for c, df in capped.items():
-    df = df.head(N).copy()
-    df["label"] = c
-    rows.append(df)
+  def assignSplits(self, manifest):
+    rng = np.random.default_rng(self.randomState)
+    isProbe = manifest.label.isin(self.probeClasses)
+    artistIds = manifest.loc[isProbe, "artist_id"].unique()
+    draws = rng.random(len(artistIds))
+    splits = np.where(draws < self.trainCutoff, "train", np.where(draws < self.valCutoff, "val", "test"))
+    manifest["split"] = manifest.artist_id.map(dict(zip(artistIds, splits)))
+    manifest.loc[~isProbe, "split"] = "ref"
+    return manifest
 
-for c, (i, e) in REFERENCE.items():
-    ids = tracks.index[match(i, e)]
-    rows.append(pd.DataFrame({"track_id": ids, "artist_id": artist[ids].values, "label": c}))
+  def build(self, tracks):
+    genreSets = parseGenreSets(tracks)
+    selections = self.selectProbeTracks(tracks, genreSets) + self.selectReferenceTracks(tracks, genreSets)
+    manifest = pd.concat(selections, ignore_index=True)
+    manifest = self.assignSplits(manifest)
+    manifest["zip_path"] = manifest.track_id.map(zipPath)
+    return manifest
 
-man = pd.concat(rows, ignore_index=True)
-
-rng = np.random.default_rng(SEED)
-artists = man.loc[man.label.isin(CLASSES), "artist_id"].unique()
-r = rng.random(len(artists))
-split_of = dict(zip(artists, np.where(r < 0.8, "train", np.where(r < 0.9, "val", "test"))))
-man["split"] = man.artist_id.map(split_of)
-man.loc[man.label.isin(REFERENCE), "split"] = "ref"
-
-tid = man.track_id.map(lambda t: f"{t:06d}")
-man["zip_path"] = "fma_large/" + tid.str[:3] + "/" + tid + ".mp3"
-
-man.to_csv("data/manifest.csv", index=False)
-
-print(f"N per class = {N}\n")
-print(pd.crosstab(man.label, man.split, margins=True))
-print("\nartists per split:")
-print(man[man.split != "ref"].groupby("split").artist_id.nunique())
-print(f"\ntotal clips = {len(man)}  (~{len(man) * 0.9 / 1024:.1f} GB at ~0.9 MB/clip)")
+if __name__ == "__main__":
+  outputPath = sys.argv[1] if len(sys.argv) > 1 else "data/manifest.csv"
+  builder = ManifestBuilder(probeClasses, referenceClasses)
+  manifest = builder.build(loadTracks())
+  manifest.to_csv(outputPath, index=False)
+  print(f"N per class = {builder.classSize}\n")
+  print(pd.crosstab(manifest.label, manifest.split, margins=True))
+  print("\nartists per split:")
+  print(manifest[manifest.split != "ref"].groupby("split").artist_id.nunique())
+  print(f"\ntotal clips = {len(manifest)}")
