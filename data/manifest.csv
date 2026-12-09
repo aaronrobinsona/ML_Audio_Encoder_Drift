@@ -19,7 +19,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 105253,18532,house,train,fma_large/105/105253.mp3,44100,29.976575963718822,False,,True
 27407,6926,house,train,fma_large/027/027407.mp3,44100,29.976575963718822,False,,True
 72067,14670,house,train,fma_large/072/072067.mp3,44100,30.00269841269841,False,,True
-74411,15131,house,train,fma_large/074/074411.mp3,44100,22.961632653061223,False,,False
+74411,15131,house,train,fma_large/074/074411.mp3,44100,22.961632653061226,False,,False
 77949,14670,house,train,fma_large/077/077949.mp3,44100,29.976575963718822,False,,True
 138249,22228,house,train,fma_large/138/138249.mp3,44100,30.00269841269841,False,,True
 134048,13262,house,train,fma_large/134/134048.mp3,48000,29.988979166666667,False,,True
@@ -317,7 +317,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 113836,19443,hiphop_beats,train,fma_large/113/113836.mp3,44100,9.038367346938776,False,,False
 51614,11517,hiphop_beats,val,fma_large/051/051614.mp3,44100,30.00269841269841,False,,True
 51624,813,hiphop_beats,train,fma_large/051/051624.mp3,44100,30.00269841269841,False,,True
-57101,12392,hiphop_beats,train,fma_large/057/057101.mp3,44100,27.37621315192744,False,,False
+57101,12392,hiphop_beats,train,fma_large/057/057101.mp3,44100,27.376213151927438,False,,False
 55107,12085,hiphop_beats,train,fma_large/055/055107.mp3,44100,29.976575963718822,False,,True
 123765,20349,hiphop_beats,train,fma_large/123/123765.mp3,44100,30.00269841269841,False,,True
 66817,5844,hiphop_beats,train,fma_large/066/066817.mp3,44100,29.976575963718822,False,,True
@@ -373,7 +373,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 141124,5840,hiphop_beats,train,fma_large/141/141124.mp3,44100,29.976575963718822,False,,True
 143947,22806,hiphop_beats,train,fma_large/143/143947.mp3,44100,30.00269841269841,False,,True
 57821,12533,hiphop_beats,train,fma_large/057/057821.mp3,44100,30.00269841269841,False,,True
-140651,21533,hiphop_beats,train,fma_large/140/140651.mp3,44100,30.06693877551021,False,,True
+140651,21533,hiphop_beats,train,fma_large/140/140651.mp3,44100,30.066938775510206,False,,True
 116395,8693,hiphop_beats,train,fma_large/116/116395.mp3,44100,29.976575963718822,False,,True
 57142,12399,hiphop_beats,train,fma_large/057/057142.mp3,44100,29.976575963718822,False,,True
 114620,8693,hiphop_beats,train,fma_large/114/114620.mp3,44100,30.00269841269841,False,,True
@@ -1230,7 +1230,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 138349,16586,rock,train,fma_large/138/138349.mp3,44100,30.00269841269841,False,,True
 633,128,rock,test,fma_large/000/000633.mp3,44100,30.00269841269841,False,,True
 111681,19170,rock,val,fma_large/111/111681.mp3,44100,30.00269841269841,False,,True
-70810,14486,rock,val,fma_large/070/070810.mp3,44100,26.2269387755102,False,,False
+70810,14486,rock,val,fma_large/070/070810.mp3,44100,26.226938775510202,False,,False
 71491,14563,rock,train,fma_large/071/071491.mp3,44100,29.976575963718822,False,,True
 86641,11576,rock,train,fma_large/086/086641.mp3,44100,29.976575963718822,False,,True
 1133,211,rock,train,fma_large/001/001133.mp3,44100,29.976575963718822,False,,True
@@ -1253,7 +1253,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 14550,1153,rock,test,fma_large/014/014550.mp3,44100,30.00269841269841,False,,True
 83789,16205,rock,train,fma_large/083/083789.mp3,48000,29.988979166666667,False,,True
 12425,3354,rock,train,fma_large/012/012425.mp3,44100,30.00269841269841,False,,True
-110940,19110,rock,train,fma_large/110/110940.mp3,44100,18.44244897959184,False,,False
+110940,19110,rock,train,fma_large/110/110940.mp3,44100,18.442448979591838,False,,False
 115729,19682,rock,train,fma_large/115/115729.mp3,44100,29.976575963718822,False,,True
 61002,13060,rock,train,fma_large/061/061002.mp3,44100,29.976575963718822,False,,True
 125004,12676,rock,train,fma_large/125/125004.mp3,44100,29.976575963718822,False,,True
@@ -1519,7 +1519,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 30781,7653,lofi_house,ref,fma_large/030/030781.mp3,44100,30.00269841269841,False,,True
 30782,7654,lofi_house,ref,fma_large/030/030782.mp3,44100,30.00269841269841,False,,True
 30783,7642,lofi_house,ref,fma_large/030/030783.mp3,44100,30.00269841269841,False,,True
-35032,8469,lofi_house,ref,fma_large/035/035032.mp3,44100,15.595102040816329,False,,False
+35032,8469,lofi_house,ref,fma_large/035/035032.mp3,44100,15.595102040816327,False,,False
 35033,8469,lofi_house,ref,fma_large/035/035033.mp3,44100,29.976575963718822,False,,True
 35150,8469,lofi_house,ref,fma_large/035/035150.mp3,44100,29.976575963718822,False,,True
 72205,9576,lofi_house,ref,fma_large/072/072205.mp3,44100,30.00269841269841,False,,True
