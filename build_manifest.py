@@ -4,13 +4,14 @@ import pandas as pd
 from metadata import loadTracks, parseGenreSets, matchGenres
 
 probeClasses = {
-  "house": ({182}, {400}),
+  "jazz": ({4}, {37, 74, 97}),
   "hiphop_beats": ({811}, set()),
   "hiphop_other": ({21}, {811}),
   "downtempo": ({495}, {286}),
   "rock": ({12}, set()),
 }
-referenceClasses = {"lofi_house": ({27, 182}, set())}
+referenceClasses = {}
+
 
 def zipPath(trackId):
   paddedId = f"{trackId:06d}"
