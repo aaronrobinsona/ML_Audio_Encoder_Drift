@@ -13,7 +13,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 145101,23122,jazz,train,fma_large/145/145101.mp3,44100,30.00269841269841,False,,True
 20451,5442,jazz,train,fma_large/020/020451.mp3,44100,29.976575963718822,False,,True
 5106,1704,jazz,test,fma_large/005/005106.mp3,44100,29.976575963718822,False,,True
-23072,3522,jazz,train,fma_large/023/023072.mp3,44100,29.976575963718822,False,,True
+23072,3522,jazz,train,fma_large/023/023072.mp3,44100,29.976575963718822,False,,False
 59954,10012,jazz,train,fma_large/059/059954.mp3,44100,30.00269841269841,False,,True
 55524,12159,jazz,train,fma_large/055/055524.mp3,44100,30.00269841269841,False,,True
 22332,5885,jazz,train,fma_large/022/022332.mp3,44100,29.976575963718822,False,,True
@@ -142,7 +142,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 149896,3624,jazz,train,fma_large/149/149896.mp3,44100,30.00269841269841,False,,True
 47774,10944,jazz,train,fma_large/047/047774.mp3,44100,30.00269841269841,False,,True
 62852,13306,jazz,train,fma_large/062/062852.mp3,44100,29.976575963718822,False,,True
-27271,6904,jazz,train,fma_large/027/027271.mp3,44100,24.058775510204082,False,,False
+27271,6904,jazz,train,fma_large/027/027271.mp3,44100,24.05877551020408,False,,False
 151767,20560,jazz,train,fma_large/151/151767.mp3,22050,29.964580498866212,False,,False
 47505,10869,jazz,train,fma_large/047/047505.mp3,44100,30.00269841269841,False,,True
 27291,6904,jazz,train,fma_large/027/027291.mp3,44100,30.00269841269841,False,,True
@@ -399,7 +399,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 21687,5739,hiphop_beats,train,fma_large/021/021687.mp3,44100,30.00269841269841,False,,True
 121315,20304,hiphop_beats,train,fma_large/121/121315.mp3,44100,29.976575963718822,False,,True
 132305,21680,hiphop_beats,train,fma_large/132/132305.mp3,44100,29.976575963718822,False,,True
-57101,12392,hiphop_beats,train,fma_large/057/057101.mp3,44100,27.376213151927438,False,,False
+57101,12392,hiphop_beats,train,fma_large/057/057101.mp3,44100,27.37621315192744,False,,False
 39551,3369,hiphop_beats,train,fma_large/039/039551.mp3,44100,29.976575963718822,False,,True
 69905,14329,hiphop_beats,train,fma_large/069/069905.mp3,44100,29.976575963718822,False,,True
 64418,13460,hiphop_beats,train,fma_large/064/064418.mp3,44100,29.976575963718822,False,,True
@@ -566,7 +566,7 @@ track_id,artist_id,label,split,zip_path,sr,duration,silent,error,ok
 57121,12396,hiphop_beats,val,fma_large/057/057121.mp3,44100,29.976575963718822,False,,True
 57147,5626,hiphop_beats,train,fma_large/057/057147.mp3,44100,16.0,False,,False
 57112,12394,hiphop_beats,train,fma_large/057/057112.mp3,48000,29.988979166666667,False,,True
-140651,21533,hiphop_beats,train,fma_large/140/140651.mp3,44100,30.066938775510206,False,,True
+140651,21533,hiphop_beats,train,fma_large/140/140651.mp3,44100,30.06693877551021,False,,True
 54306,5673,hiphop_beats,train,fma_large/054/054306.mp3,44100,29.976575963718822,False,,True
 143958,21152,hiphop_beats,train,fma_large/143/143958.mp3,44100,30.00269841269841,False,,True
 144203,22958,hiphop_beats,train,fma_large/144/144203.mp3,44100,30.00269841269841,False,,True

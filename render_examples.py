@@ -6,9 +6,8 @@ from treatments import loadMono, LofiChain, ControlChain, strengths
 outputDir = "data/examples"
 chainTypes = {"lofi": LofiChain, "control": ControlChain}
 
-def pickExamples(manifest, houseCount=3, targetCount=1):
-  usable = manifest[manifest.ok & (manifest.split == "train")]
-  return pd.concat([usable[usable.label == "house"].head(houseCount), usable[usable.label == "hiphop_beats"].head(targetCount)])
+def pickExamples(manifest, sourceTrackIds=(0, 0, 0), referenceTrackId=53288):
+  return manifest[manifest.track_id.isin(sourceTrackIds)]
 
 def renderClip(row):
   audio, sampleRate = loadMono(os.path.join("data", row.zip_path))
