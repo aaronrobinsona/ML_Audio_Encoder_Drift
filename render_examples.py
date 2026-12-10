@@ -6,7 +6,7 @@ from treatments import loadMono, LofiChain, ControlChain, strengths
 outputDir = "data/examples"
 chainTypes = {"lofi": LofiChain, "control": ControlChain}
 
-def pickExamples(manifest, sourceTrackIds=(0, 0, 0), referenceTrackId=53288):
+def pickExamples(manifest, sourceTrackIds=(71378,)):
   return manifest[manifest.track_id.isin(sourceTrackIds)]
 
 def renderClip(row):
