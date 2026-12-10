@@ -4,7 +4,7 @@ import pandas as pd
 from metadata import loadTracks, parseGenreSets, matchGenres
 
 probeClasses = {
-  "jazz": ({4}, {37, 74, 97}),
+  "jazz": ({4}, {37, 74, 97, 179, 2, 3, 5, 8, 9, 10, 12, 13, 14, 15, 17, 20, 21, 38}),
   "hiphop_beats": ({811}, set()),
   "hiphop_other": ({21}, {811}),
   "downtempo": ({495}, {286}),
