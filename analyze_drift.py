@@ -1,12 +1,12 @@
 import os
 import sys
+import warnings
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import r2_score, mean_absolute_error
 
-import warnings
 warnings.filterwarnings("ignore", message=".*encountered in matmul", category=RuntimeWarning)
 
 conditionStrengths = {"clean": 0.0, "lofi_0.33": 1/3, "lofi_0.67": 2/3, "lofi_1.00": 1.0, "control_1.00": 1.0}
@@ -14,12 +14,15 @@ lofiConditions = ["clean", "lofi_0.33", "lofi_0.67", "lofi_1.00"]
 sourceLabel = "jazz"
 targetLabel = "hiphop_beats"
 
-def loadEmbeddings(encoderName, embeddingRoot="data/embeddings", manifestPath="data/manifest.csv"):
+def selectLayer(array, layer):
+  return array[:, layer, :] if array.ndim == 3 else array
+
+def loadEmbeddings(encoderName, layer=None, embeddingRoot="data/embeddings", manifestPath="data/manifest.csv"):
   folder = os.path.join(embeddingRoot, encoderName)
   trackIds = np.load(os.path.join(folder, "track_ids.npy"))
   manifest = pd.read_csv(manifestPath).set_index("track_id").loc[trackIds].reset_index()
   keep = manifest.ok.to_numpy()
-  embeddings = {name: np.load(os.path.join(folder, f"{name}.npy"))[keep] for name in conditionStrengths}
+  embeddings = {name: selectLayer(np.load(os.path.join(folder, f"{name}.npy")), layer)[keep] for name in conditionStrengths}
   return manifest[keep].reset_index(drop=True), embeddings
 
 def cosine(a, b):
@@ -94,9 +97,10 @@ class DriftGeometry:
 
 if __name__ == "__main__":
   encoderName = sys.argv[1] if len(sys.argv) > 1 else "mfcc"
-  outputDir = os.path.join("results", encoderName)
+  layer = int(sys.argv[2]) if len(sys.argv) > 2 else None
+  outputDir = os.path.join("results", encoderName if layer is None else f"{encoderName}_layer{layer}")
   os.makedirs(outputDir, exist_ok=True)
-  manifest, embeddings = loadEmbeddings(encoderName)
+  manifest, embeddings = loadEmbeddings(encoderName, layer)
   labels = manifest.label.to_numpy()
   isTrain = (manifest.split == "train").to_numpy()
   isVal = (manifest.split == "val").to_numpy()
