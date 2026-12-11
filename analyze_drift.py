@@ -6,6 +6,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import r2_score, mean_absolute_error
 
+import warnings
+warnings.filterwarnings("ignore", message=".*encountered in matmul", category=RuntimeWarning)
+
 conditionStrengths = {"clean": 0.0, "lofi_0.33": 1/3, "lofi_0.67": 2/3, "lofi_1.00": 1.0, "control_1.00": 1.0}
 lofiConditions = ["clean", "lofi_0.33", "lofi_0.67", "lofi_1.00"]
 sourceLabel = "jazz"

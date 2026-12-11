@@ -62,15 +62,16 @@ def pickDevice():
 class ClapExtractor:
   name = "clap"
 
-  def __init__(self, checkpoint="laion/larger_clap_music", sampleRate=48000):
+  def __init__(self, checkpoint="laion/clap-htsat-unfused", sampleRate=48000, windowSeconds=10):
     from transformers import ClapModel, ClapProcessor
     self.sampleRate = sampleRate
+    self.windowLength = int(windowSeconds * sampleRate)
     self.device = pickDevice()
     self.processor = ClapProcessor.from_pretrained(checkpoint)
     self.model = ClapModel.from_pretrained(checkpoint).to(self.device).eval()
 
   def embed(self, audio, sampleRate):
-    audio = librosa.resample(audio, orig_sr=sampleRate, target_sr=self.sampleRate)
+    audio = librosa.resample(audio, orig_sr=sampleRate, target_sr=self.sampleRate)[:self.windowLength]
     inputs = self.processor.feature_extractor(audio, sampling_rate=self.sampleRate, return_tensors="pt")
     inputs = {key: value.to(self.device) for key, value in inputs.items()}
     with torch.no_grad():
